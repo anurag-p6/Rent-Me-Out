@@ -33,7 +33,7 @@ const phases = [
   {
     sheet: "Set period + price",
     caption: "The owner sets the period and price.",
-    proof: "Jan – Mar 2027 · 850 / 980 / 820 USDC",
+    proof: "Jan – Mar 2027 · 850 / 980 / 820 dUSDC",
   },
   {
     sheet: "Verify broker",
@@ -43,7 +43,7 @@ const phases = [
   {
     sheet: "Settle purchase",
     caption: "One payment, one token, one transaction.",
-    proof: "980 USDC broker → owner · token owner → broker",
+    proof: "980 dUSDC broker → owner · token owner → broker",
   },
   {
     sheet: "Check at the door",

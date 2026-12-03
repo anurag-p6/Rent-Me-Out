@@ -106,7 +106,7 @@ export default async function RoomDetailPage({ params }: PageProps) {
               </div>
               <div>
                 <span className="micro">One-time price</span>
-                <strong>{formatUsdc(room.price)} USDC</strong>
+                <strong>{formatUsdc(room.price)} dUSDC</strong>
               </div>
               <div>
                 <span className="micro">Token · supply 1</span>

@@ -119,7 +119,7 @@ export async function buyRoom({
   // DemoUSDC's mint() is deliberately open on testnet, so a broker can fund themselves
   // rather than wait on the registrar. This would not exist against real USDC.
   if (balance < price) {
-    say({ stage: "funding", note: "Minting test USDC" });
+    say({ stage: "funding", note: "Minting test dUSDC" });
     const hash = await wallet.writeContract({
       address: usdc, abi: USDC_ABI, functionName: "mint",
       args: [broker, price - balance], gas: GAS, chain: hederaTestnet,
@@ -161,6 +161,9 @@ export async function buyRoom({
 /** Turns a contract or wallet failure into something a broker can act on. */
 export function explainBuyError(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
+  if (/insufficient funds|insufficient native balance|not enough HBAR/i.test(message)) {
+    return "This wallet does not have enough HBAR for Hedera transaction fees. Check that the wallet is on Hedera Testnet and has spendable HBAR.";
+  }
   if (message.includes("BrokerNotVerified")) {
     return "This wallet is not a verified broker. Complete World ID verification first.";
   }
@@ -168,10 +171,10 @@ export function explainBuyError(error: unknown): string {
     return "This room is no longer available.";
   }
   if (message.includes("ListingEnded")) return "This listing has ended.";
-  if (message.includes("PaymentFailed")) return "The USDC transfer failed.";
+  if (message.includes("PaymentFailed")) return "The dUSDC transfer failed.";
   if (message.includes("no_wallet")) return "No wallet found. Install MetaMask to buy.";
   if (message.includes("User rejected") || message.includes("4001")) {
     return "You rejected the transaction.";
   }
-  return "The purchase did not go through. Nothing was charged.";
+  return "The purchase did not complete. Check your wallet for any earlier confirmed funding or approval steps.";
 }

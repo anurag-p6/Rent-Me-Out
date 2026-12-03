@@ -271,9 +271,9 @@ export const ownerTransactions: Transaction[] = [
   {
     id: demo.purchaseTx,
     type: "Room 2 sold",
-    detail: "980 USDC received · token transferred to broker",
+    detail: "980 dUSDC received · token transferred to broker",
     date: "2027-01-02",
-    amount: "+980 USDC",
+    amount: "+980 dUSDC",
     status: "confirmed",
   },
   {
@@ -289,7 +289,7 @@ export const brokerRights: Transaction[] = [
   {
     id: demo.purchaseTx,
     type: "Room 2 · Ashoka Residency",
-    detail: "Rights held · Jan – Mar 2027 · 980 USDC",
+    detail: "Rights held · Jan – Mar 2027 · 980 dUSDC",
     date: "2027-01-02",
     status: "confirmed",
   },

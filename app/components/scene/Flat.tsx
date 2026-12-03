@@ -193,7 +193,7 @@ export function Flat() {
           style={{ pointerEvents: "none" }}
         >
           <div ref={ledgerLabel} className="ledger-caption">
-            Jan – Mar 2027 · 850 / 980 / 820 USDC
+            Jan – Mar 2027 · 850 / 980 / 820 dUSDC
           </div>
         </Html>
       </group>

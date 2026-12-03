@@ -43,6 +43,7 @@ export interface ApplicationRow {
   transactionHash?: string;
   reason?: string;
   sealedRef: string;
+  detailsUnavailable?: boolean;
 }
 
 export type Application = ApplicationRow & SealedDetails;
@@ -109,12 +110,40 @@ async function queryRows(filter?: { ownerTag?: string; applicationId?: string })
 
 /** A reference is immutable, so its plaintext can be kept for the life of the process. */
 const detailsCache = new Map<string, SealedDetails>();
+const unavailableDetails = new Set<string>();
+
+function withoutDetails(row: ApplicationRow): Application {
+  return {
+    ...row,
+    detailsUnavailable: true,
+    commitment: "",
+    nickname: "Private details unavailable",
+    locality: "",
+    city: "",
+    rooms: 0,
+    deedName: "Document unavailable",
+    deedRef: "",
+  };
+}
 
 async function withDetails(row: ApplicationRow): Promise<Application> {
+  if (unavailableDetails.has(row.sealedRef)) return withoutDetails(row);
   let details = detailsCache.get(row.sealedRef);
   if (!details) {
-    details = await downloadSealedJson<SealedDetails>(row.sealedRef);
-    detailsCache.set(row.sealedRef, details);
+    try {
+      details = await downloadSealedJson<SealedDetails>(row.sealedRef);
+      detailsCache.set(row.sealedRef, details);
+    } catch (error) {
+      // One legacy record encrypted with a missing/rotated key must not hide the
+      // registrar's entire Arkiv queue. Keep its public status visible, but omit
+      // private fields so the UI cannot treat it as reviewable.
+      console.error(
+        `[applications] private details unavailable for ${row.applicationId}:`,
+        error,
+      );
+      unavailableDetails.add(row.sealedRef);
+      return withoutDetails(row);
+    }
   }
   return { ...row, ...details };
 }

@@ -66,7 +66,7 @@ export function OwnerDashboard() {
         <div className="metric">
           <div className="metric__label">Received</div>
           <div className="metric__value">
-            {formatUsdc(received)} <small>USDC</small>
+            {formatUsdc(received)} <small>dUSDC</small>
           </div>
         </div>
         <div className="metric">
@@ -124,7 +124,7 @@ export function OwnerDashboard() {
                       <tr key={room.id}>
                         <td><strong>{room.name}</strong></td>
                         <td>{periodLabel(room)}</td>
-                        <td className="mono">{formatUsdc(room.price)} USDC</td>
+                        <td className="mono">{formatUsdc(room.price)} dUSDC</td>
                         <td><StatusStamp state={room.state} /></td>
                         <td className="mono">{room.holder ? short(room.holder) : "—"}</td>
                         <td className="mono">
@@ -179,7 +179,7 @@ export function OwnerDashboard() {
                     {sales.map((sale) => (
                       <tr key={sale.transactionHash}>
                         <td><strong>Room {sale.listingId}</strong></td>
-                        <td className="mono">{sale.price} USDC</td>
+                        <td className="mono">{sale.price} dUSDC</td>
                         <td className="mono">
                           <a
                             href={`https://hashscan.io/testnet/transaction/${sale.transactionHash}`}

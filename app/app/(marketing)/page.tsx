@@ -32,7 +32,7 @@ const chapters = [
   },
   {
     title: "One payment, one token, one transaction.",
-    body: "USDC moves from the broker to the owner while the room token moves from the owner to the broker. Room 2 now has exactly one holder.",
+    body: "dUSDC moves from the broker to the owner while the room token moves from the owner to the broker. Room 2 now has exactly one holder.",
     tag: "buyRoom() · atomic where supported",
   },
   {
@@ -51,7 +51,7 @@ const stack = [
   {
     name: "Hedera + ATS",
     role: "Rights and settlement",
-    what: "Room tokens, holder checks, freeze and burn, USDC settlement.",
+    what: "Room tokens, holder checks, freeze and burn, dUSDC settlement.",
     tag: "source of truth",
   },
   {

@@ -11,6 +11,7 @@ export interface OwnerApplication {
   decidedAt?: string;
   transactionHash?: string;
   reason?: string;
+  detailsUnavailable?: boolean;
   commitment: string;
   nickname: string;
   locality: string;

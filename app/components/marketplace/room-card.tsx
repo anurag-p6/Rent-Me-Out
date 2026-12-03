@@ -36,7 +36,7 @@ export function RoomCard({ room, index }: { room: RoomCardData; index: number })
           </div>
           <span className="room-card__price">
             {formatUsdc(room.price)}
-            <small>USDC / period</small>
+            <small>dUSDC / period</small>
           </span>
         </div>
 
@@ -70,7 +70,7 @@ export function RoomCard({ room, index }: { room: RoomCardData; index: number })
 export function RoomPriceLine({ room }: { room: Room }) {
   return (
     <span className="mono">
-      {formatUsdc(room.price)} USDC · until {formatDate(room.validUntil)}
+      {formatUsdc(room.price)} dUSDC · until {formatDate(room.validUntil)}
     </span>
   );
 }

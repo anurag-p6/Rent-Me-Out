@@ -200,7 +200,7 @@ export function ListingForm() {
                   <div>
                     <strong>{room.name}</strong>
                     <p className="small dim" style={{ marginTop: 4 }}>
-                      {formatUsdc(Number(room.price))} USDC · {dateLabel}
+                      {formatUsdc(Number(room.price))} dUSDC · {dateLabel}
                     </p>
                     {room.indexed === false && (
                       <p className="micro" style={{ color: "crimson", marginTop: 4 }}>
@@ -392,7 +392,7 @@ export function ListingForm() {
                       {room.name}
                     </label>
                     <div className="field" style={{ width: 150 }}>
-                      <label htmlFor={`price-${room.id}`}>Price · USDC</label>
+                      <label htmlFor={`price-${room.id}`}>Price · dUSDC</label>
                       <input
                         id={`price-${room.id}`}
                         type="number"
@@ -541,13 +541,13 @@ export function ListingForm() {
                 <div key={room.id}>
                   <span>{room.name}</span>
                   <span className="mono">
-                    {formatUsdc(Number(prices[room.id] || 0))} USDC
+                    {formatUsdc(Number(prices[room.id] || 0))} dUSDC
                   </span>
                 </div>
               ))}
               <div>
                 <span>Total</span>
-                <span className="mono">{formatUsdc(total)} USDC</span>
+                <span className="mono">{formatUsdc(total)} dUSDC</span>
               </div>
             </div>
 

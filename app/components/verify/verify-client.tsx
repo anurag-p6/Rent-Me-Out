@@ -349,7 +349,7 @@ export function VerifyClient({
                 </div>
                 <div className="verify-check">
                   <span>One-time price</span>
-                  <span>{room.price} USDC</span>
+                  <span>{room.price} dUSDC</span>
                 </div>
                 <div className="verify-check">
                   <span>Property approval</span>

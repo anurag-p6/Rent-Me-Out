@@ -468,6 +468,7 @@ export function RegistrarConsole() {
                   className="btn btn--small"
                   style={{ marginTop: 14 }}
                   onClick={() => void openDeed(selected.applicationId)}
+                  disabled={selected.detailsUnavailable}
                 >
                   Open deed
                 </button>
@@ -493,7 +494,11 @@ export function RegistrarConsole() {
                   </p>
                 </>
               ) : (
-                <p className="notice notice--alert">Legacy application has no location pin. Do not approve a location-based listing from it.</p>
+                <p className="notice notice--alert">
+                  {selected.detailsUnavailable
+                    ? "The encrypted details could not be decrypted with the configured Swarm key. Restore the key used when this application was submitted before reviewing it."
+                    : "Legacy application has no location pin. Do not approve a location-based listing from it."}
+                </p>
               )}
               <div className="buy-panel__list" style={{ marginTop: 12 }}>
                 <div>

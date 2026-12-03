@@ -71,8 +71,8 @@ export function BuyPanel({ room, live = false }: { room: Room; live?: boolean })
 
   const stageLabel: Record<BuyStage, string> = {
     checking: "Checking the listing…",
-    funding: "Minting test USDC…",
-    approving: "Approving USDC — confirm in your wallet…",
+    funding: "Minting test dUSDC…",
+    approving: "Approving dUSDC — confirm in your wallet…",
     buying: "Confirm the purchase in your wallet…",
     confirming: "Waiting for Hedera to confirm…",
     done: "Done",
@@ -84,7 +84,7 @@ export function BuyPanel({ room, live = false }: { room: Room; live?: boolean })
         <div className="buy-panel__head">
           <span className="badge badge--brass">Sold for this period</span>
           <div className="buy-panel__price" style={{ marginTop: 16 }}>
-            {formatUsdc(room.price)} <small>USDC</small>
+            {formatUsdc(room.price)} <small>dUSDC</small>
           </div>
         </div>
         <div className="buy-panel__body">
@@ -141,7 +141,7 @@ export function BuyPanel({ room, live = false }: { room: Room; live?: boolean })
       <div className="buy-panel__head">
         <span className="badge badge--quiet">Available · one token</span>
         <div className="buy-panel__price" style={{ marginTop: 16 }}>
-          {formatUsdc(room.price)} <small>USDC / period</small>
+          {formatUsdc(room.price)} <small>dUSDC / period</small>
         </div>
       </div>
 
@@ -247,11 +247,11 @@ export function BuyPanel({ room, live = false }: { room: Room; live?: boolean })
                 >
                   {step === "processing"
                     ? (stage ? stageLabel[stage] : "Confirming payment and token…")
-                    : `Buy ${room.name.split("·")[0].trim()} · ${formatUsdc(room.price)} USDC`}
+                    : `Buy ${room.name.split("·")[0].trim()} · ${formatUsdc(room.price)} dUSDC`}
                 </button>
                 {step === "processing" && (
                   <p className="buy-panel__note" aria-live="polite">
-                    Waiting for USDC settlement and the token transfer. The
+                    Waiting for dUSDC settlement and the token transfer. The
                     purchase is not complete until both confirm.
                   </p>
                 )}
@@ -264,10 +264,8 @@ export function BuyPanel({ room, live = false }: { room: Room; live?: boolean })
                   !
                 </span>
                 <div>
-                  <strong>Insufficient USDC.</strong>
-                  <p>
-                    Add USDC to your wallet to buy this room, then try again.
-                  </p>
+                  <strong>Purchase could not be completed.</strong>
+                  <p>{error}</p>
                 </div>
               </div>
             )}
@@ -280,11 +278,11 @@ export function BuyPanel({ room, live = false }: { room: Room; live?: boolean })
                   className="demo-chip"
                   onClick={() =>
                     setError(
-                      "Insufficient USDC. Add USDC to your wallet to buy this room.",
+                      "Insufficient dUSDC. Add dUSDC to your wallet to buy this room.",
                     )
                   }
                 >
-                  Insufficient USDC
+                  Insufficient dUSDC
                 </button>
               </div>
             )}

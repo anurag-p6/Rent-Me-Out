@@ -231,7 +231,7 @@ export function Payment() {
           />
         </mesh>
         <HtmlTag
-          text="980 USDC"
+          text="980 dUSDC"
           opacity={() =>
             sceneState.payment > 0.02 && sceneState.payment < 0.98 ? 0.92 : 0
           }

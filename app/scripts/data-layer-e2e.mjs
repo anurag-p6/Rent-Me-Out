@@ -69,10 +69,12 @@ const applied = await api("/api/properties", {
   body: JSON.stringify({
     action: "apply", applicationId, commitment: owner.commitment.toString(),
     nickname: "E2E Flat", locality: SECRET, city: "Mumbai", rooms: 2,
+    latitudeE6: 19_119_700, longitudeE6: 72_846_400,
     deedName: "e2e.pdf", deedBase64: deed.toString("base64"),
   }),
 });
 check("application stored", applied.status === 200 && applied.body.ok, `${applied.status} ${applied.body.error ?? ""}`);
+if (applied.status !== 200) throw new Error(`apply failed: ${JSON.stringify(applied.body)}`);
 const { entityKey, sealedRef } = applied.body.application ?? {};
 console.log("   entity", entityKey);
 console.log("   swarm ", sealedRef);
@@ -91,6 +93,7 @@ const queue = await api("/api/properties", { headers: registrarHeaders });
 const mine = (queue.body.applications ?? []).find((a) => a.applicationId === applicationId);
 check("application is in the queue", Boolean(mine));
 check("details decrypt correctly", mine?.locality === SECRET && mine?.commitment === owner.commitment.toString());
+check("location pin decrypts", mine?.latitudeE6 === 19_119_700 && mine?.longitudeE6 === 72_846_400);
 check("status is pending", mine?.status === "pending");
 const deedRes = await fetch(`${BASE}/api/properties/${applicationId}/deed`, { headers: registrarHeaders, signal: AbortSignal.timeout(90_000) });
 check("deed round-trips", Buffer.from(await deedRes.arrayBuffer()).equals(deed));
@@ -100,7 +103,7 @@ check("the owner finds their own application", ownerView.body.applications?.[0]?
 console.log("\n4. registrar approves");
 const approved = await api("/api/properties", {
   method: "POST", headers: registrarHeaders,
-  body: JSON.stringify({ action: "approve", applicationId }),
+  body: JSON.stringify({ action: "approve", applicationId, locationReviewConfirmed: true }),
 });
 check("approved on Hedera", approved.status === 200 && approved.body.ok, approved.body.error ?? approved.body.transactionHash);
 check("decision reached Arkiv", approved.body.indexed === true);
@@ -165,6 +168,13 @@ const none = await api("/api/arkiv/listings?city=Nowhere");
 check("another city does not return it", (none.body.listings ?? []).every((l) => l.listingId !== listingId.toString()));
 
 console.log("\n7. a broker buys, and the index follows the chain");
+// buyRoom checks the identity registry RentalRegistry was deployed with, not whatever
+// IDENTITY_BINDING_ADDRESS says. A mismatch here means World ID enrolments land on a
+// registry the marketplace never reads.
+const identityRegistry = await pub.readContract({ address: REGISTRY, abi: parseAbi(["function identity() view returns (address)"]), functionName: "identity" });
+check("IDENTITY_BINDING_ADDRESS is the registry's identity contract", identityRegistry.toLowerCase() === env.IDENTITY_BINDING_ADDRESS?.toLowerCase(), identityRegistry);
+const brokerOk = await pub.readContract({ address: identityRegistry, abi: parseAbi(["function isVerified(address) view returns (bool)"]), functionName: "isVerified", args: [account.address] });
+check("the buying wallet is a verified broker", brokerOk, account.address);
 if ((await pub.readContract({ address: USDC, abi: USDC_ABI, functionName: "balanceOf", args: [account.address] })) < terms.price) {
   await pub.waitForTransactionReceipt({ hash: await wallet.writeContract({ address: USDC, abi: USDC_ABI, functionName: "mint", args: [account.address, terms.price], gas: 8_000_000n, chain: hederaChain }), timeout: 180_000 });
 }

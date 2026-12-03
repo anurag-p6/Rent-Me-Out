@@ -43,8 +43,8 @@ export function MarketplaceClient({
             <label htmlFor="room-price">Price</label>
             <select id="room-price" name="price" defaultValue={price}>
               <option value="any">Any price</option>
-              <option value="under900">Under 900 USDC</option>
-              <option value="900plus">900 USDC and above</option>
+              <option value="under900">Under 900 dUSDC</option>
+              <option value="900plus">900 dUSDC and above</option>
             </select>
           </div>
           <div className="field">
